@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>DSG — Telegram Mini App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">D</div><div><b>DSG</b><small>PLAY • COMPETE • ENJOY</small></div></div>
+      <button class="icon-btn" id="profileShortcut" aria-label="Profile">♙</button>
+    </header>
+
+    <main>
+      <section class="hero card">
+        <div class="eyebrow">WELCOME BACK</div>
+        <h1 id="greeting">Hello, Player</h1>
+        <p>Your game space. Play with virtual coins only.</p>
+        <div class="balance-row"><div><small>YOUR VIRTUAL BALANCE</small><strong id="coinBalance">1,000</strong><span>DSG coins</span></div><div class="coin-art">◉</div></div>
+      </section>
+
+      <section id="announcementArea" class="section">
+        <div class="section-heading"><h2>Announcements</h2><span class="live-dot">LATEST</span></div>
+        <div id="announcementList" class="announcement-list"><div class="empty">No announcements yet.</div></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><h2>Play zone</h2><span class="muted">Virtual coins only</span></div>
+        <div class="game-card card">
+          <div class="game-icon">🎲</div><div class="game-copy"><h3>Lucky Dice</h3><p>Choose a number and try your luck.</p></div>
+          <button class="primary-btn" id="playDice">Play</button>
+        </div>
+        <div id="gameResult" class="result-box" aria-live="polite">A practice game using non-redeemable virtual coins.</div>
+      </section>
+
+      <section class="section grid-two">
+        <div class="mini-card card"><span class="mini-icon">🎁</span><h3>Daily reward</h3><p>Claim your daily virtual bonus.</p><button class="secondary-btn" id="claimDaily">Claim +100</button><small id="dailyStatus"></small></div>
+        <div class="mini-card card"><span class="mini-icon">👥</span><h3>Invite friends</h3><p>Share your referral link.</p><button class="secondary-btn" id="shareInvite">Invite</button><small id="refStatus"></small></div>
+      </section>
+
+      <section class="section card leaderboard">
+        <div class="section-heading"><h2>Leaderboard</h2><span class="muted">Demo standings</span></div>
+        <div id="leaderboardList"></div>
+      </section>
+
+      <section id="profileSection" class="section card profile-card">
+        <div class="section-heading"><h2>Your profile</h2><span class="muted">Telegram player</span></div>
+        <div class="profile-line"><div class="avatar" id="avatar">P</div><div><b id="playerName">Player</b><small id="playerId">Telegram ID unavailable in preview</small></div></div>
+        <p class="muted tiny">Your Telegram identity is shown when opened inside Telegram. This starter preview uses a local demo profile.</p>
+      </section>
+
+      <section id="adminSection" class="section card admin-card">
+        <div class="section-heading"><h2>Admin studio</h2><span class="admin-tag">LOCAL DEMO</span></div>
+        <p class="muted tiny">This preview stores changes in this browser only. It is not a secure multi-user admin system.</p>
+        <label>Admin demo passcode<input id="adminCode" type="password" placeholder="Enter demo passcode"></label>
+        <button class="secondary-btn full" id="adminUnlock">Unlock demo controls</button>
+        <div id="adminControls" hidden>
+          <hr>
+          <label>Player name<input id="targetPlayer" value="Demo Player"></label>
+          <label>Virtual coins to add / remove<input id="coinAdjustment" type="number" value="250"></label>
+          <button class="secondary-btn full" id="adjustCoins">Apply virtual coin adjustment</button>
+          <hr>
+          <label>Announcement title<input id="announcementTitle" maxlength="80" placeholder="e.g. Weekend event"></label>
+          <label>Message<textarea id="announcementMessage" maxlength="600" rows="3" placeholder="Write a message for players"></textarea></label>
+          <label>Announcement photo (optional)<input id="announcementPhoto" type="file" accept="image/*"></label>
+          <button class="primary-btn full" id="publishAnnouncement">Publish announcement</button>
+          <button class="danger-btn full" id="clearAnnouncements">Clear demo announcements</button>
+          <p class="tiny muted" id="adminStatus"></p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="#top" class="nav-item active">⌂<small>Home</small></a>
+      <a href="#announcementArea" class="nav-item">▤<small>News</small></a>
+      <a href="#profileSection" class="nav-item">♙<small>Profile</small></a>
+      <a href="#adminSection" class="nav-item">⚙<small>Admin</small></a>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
